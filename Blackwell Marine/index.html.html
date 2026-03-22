@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<!-- saved from url=(0072)file:///C:/Users/black/Downloads/Blackwell_Marine_Spring_2026%20(1).html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Blackwell Marine - Spring 2026</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, sans-serif; background: #cce4ff; color: #0a1a2e; min-height: 100vh; font-size: 16px; }
+
+/* HEADER */
+.hdr { background: #0d6efd; color: white; position: sticky; top: 0; z-index: 100; box-shadow: 0 3px 10px rgba(0,0,0,0.4); }
+table.hdr-tbl { width: 100%; border-collapse: collapse; min-height: 56px; }
+.hdr-phone { padding: 10px 12px; white-space: nowrap; vertical-align: middle; width: 1px; }
+.hdr-phone a { color: #ffe082; text-decoration: none; font-weight: bold; font-size: 13px; }
+.hdr-name  { padding: 8px 10px; text-align: center; vertical-align: middle; }
+.hdr-name h1 { font-size: 17px; font-weight: bold; color: white; }
+.hdr-name p  { font-size: 11px; color: rgba(255,255,255,0.8); margin-top: 2px; }
+.hdr-name p a { color: #ffe082; text-decoration: none; }
+.hdr-badge { background: #3399ff; text-align: center; padding: 8px 12px; vertical-align: middle; width: 58px; }
+.hdr-badge .bw { font-size: 10px; font-weight: bold; color: white; letter-spacing: 2px; text-transform: uppercase; display: block; }
+.hdr-badge .by { font-size: 17px; font-weight: bold; color: white; display: block; }
+.prog-wrap { background: rgba(0,0,0,0.25); height: 4px; }
+.prog-bar  { height: 4px; background: #ffe082; width: 0%; transition: width 0.3s; }
+
+/* MAIN */
+.wrap { padding: 10px; max-width: 640px; margin: 0 auto; }
+
+/* SECTION */
+.sec { background: white; border-radius: 8px; margin-bottom: 10px; overflow: hidden; border: 2px solid #66b2ff; box-shadow: 0 2px 8px rgba(0,100,255,0.12); }
+.sec-hdr { background: #0d6efd; color: white; padding: 12px 14px; cursor: pointer; -webkit-tap-highlight-color: rgba(255,255,255,0.2); touch-action: manipulation; user-select: none; }
+table.sec-hdr-tbl { width: 100%; border-collapse: collapse; }
+.sec-hdr-ico  { width: 28px; vertical-align: middle; font-size: 16px; padding-right: 6px; }
+.sec-hdr-txt  { vertical-align: middle; font-size: 14px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; }
+.sec-hdr-chev { width: 24px; vertical-align: middle; text-align: right; font-size: 14px; color: rgba(255,255,255,0.7); }
+.sec-body { display: block; }
+.sub-hdr  { background: #1a8cff; color: white; padding: 8px 14px; font-size: 12px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; }
+
+/* FIELDS */
+.fgrid  { padding: 12px; }
+.frow   { margin-bottom: 10px; overflow: hidden; }
+.fcell  { float: left; width: 50%; padding-right: 8px; }
+.fcell:last-child { padding-right: 0; }
+.fcell.full { float: none; width: 100%; padding-right: 0; }
+.flabel { display: block; font-size: 11px; font-weight: bold; color: #0055cc; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 4px; }
+.finput { width: 100%; border: 2px solid #66b2ff; border-radius: 6px; padding: 11px 10px; font-size: 16px; font-family: Arial, sans-serif; color: #0a1a2e; background: #e0f0ff; outline: none; -webkit-appearance: none; display: block; }
+.finput:focus { border-color: #0d6efd; background: white; }
+
+/* SERVICE ROW */
+.svc-row { display: block; width: 100%; padding: 13px 14px; border-bottom: 1px solid #ddeeff; cursor: pointer; background: white; text-align: left; border-left: none; border-right: none; border-top: none; font-family: Arial, sans-serif; -webkit-tap-highlight-color: rgba(0,100,255,0.1); touch-action: manipulation; }
+.svc-row:last-child { border-bottom: none; }
+.svc-row:active { background: #e8f4ff; }
+
+table.svc-tbl { width: 100%; border-collapse: collapse; }
+.svc-cb-td  { width: 40px; vertical-align: middle; padding-right: 6px; }
+.svc-info-td { vertical-align: middle; }
+.svc-price-td { width: 88px; vertical-align: middle; text-align: right; white-space: nowrap; font-size: 14px; font-weight: bold; color: #0055cc; }
+
+/* CHECKBOX VISUAL */
+.chkbox { width: 30px; height: 30px; border: 3px solid #1a8cff; border-radius: 6px; background: white; display: inline-block; text-align: center; vertical-align: middle; }
+.chkmark { display: none; color: white; font-size: 19px; font-weight: bold; line-height: 26px; width: 30px; text-align: center; }
+
+.svc-name  { font-size: 15px; font-weight: bold; color: #0a1a2e; }
+.svc-desc  { font-size: 12px; color: #4477aa; margin-top: 3px; font-style: italic; }
+.svc-badge { display: inline-block; background: #fff8e1; color: #cc5500; font-size: 11px; font-weight: bold; padding: 2px 7px; border-radius: 3px; margin-top: 4px; border: 1px solid #ffcc44; }
+
+/* BATTERY BUTTONS */
+.bat-wrap  { padding: 12px 14px 10px; overflow: hidden; }
+.bat-desc  { font-size: 12px; color: #4477aa; margin-top: 10px; font-style: italic; clear: both; }
+.bat-btn   { padding: 12px 8px; border: 2px solid #66b2ff; border-radius: 6px; font-size: 13px; font-weight: bold; font-family: Arial, sans-serif; background: white; color: #4477aa; cursor: pointer; width: 48%; float: left; -webkit-tap-highlight-color: rgba(0,100,255,0.1); touch-action: manipulation; }
+.bat-btn:first-child { margin-right: 4%; }
+.bat-btn.on { background: #0d6efd; border-color: #0d6efd; color: white; }
+.bat-btn.no { background: #e0f0ff; border-color: #0d6efd; color: #0055cc; }
+
+/* ESTIMATE GRID */
+.est-grid { padding: 10px 12px; overflow: hidden; }
+.est-cell { float: left; width: 48%; margin-bottom: 8px; }
+.est-cell:nth-child(odd) { margin-right: 4%; }
+.est-row-item { display: block; width: 100%; padding: 11px 10px; border: 2px solid #66b2ff; border-radius: 6px; background: #e0f0ff; cursor: pointer; font-family: Arial, sans-serif; text-align: left; -webkit-tap-highlight-color: rgba(0,100,255,0.1); touch-action: manipulation; }
+.est-row-item:active { background: #bbddff; }
+
+table.est-tbl { width: 100%; border-collapse: collapse; }
+.est-cb-td { width: 26px; vertical-align: middle; padding-right: 6px; }
+.est-lbl-td { vertical-align: middle; font-size: 13px; color: #0a1a2e; font-weight: 500; }
+.echkbox { width: 22px; height: 22px; border: 2px solid #1a8cff; border-radius: 4px; background: white; display: inline-block; text-align: center; vertical-align: middle; }
+.echkmark { display: none; color: white; font-size: 14px; font-weight: bold; line-height: 18px; width: 22px; text-align: center; }
+
+/* NOTES / TEXTAREA */
+.nwrap  { padding: 10px 14px 12px; }
+.nlabel { font-size: 11px; font-weight: bold; color: #0055cc; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 4px; }
+textarea { width: 100%; border: 2px solid #66b2ff; border-radius: 6px; padding: 11px 10px; font-size: 16px; font-family: Arial, sans-serif; color: #0a1a2e; background: #e0f0ff; min-height: 72px; outline: none; resize: vertical; display: block; }
+textarea:focus { border-color: #0d6efd; background: white; }
+
+/* SIGNATURE */
+.sig-wrap { padding: 10px 14px; }
+.sig-box  { border: 2px solid #66b2ff; border-radius: 5px; background: white; position: relative; overflow: hidden; margin-top: 6px; }
+#sigCanvas { display: block; width: 100%; height: 140px; touch-action: none; cursor: crosshair; }
+.sig-ph { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); color: #99ccff; font-size: 13px; font-style: italic; pointer-events: none; white-space: nowrap; }
+.btn-clear { margin-top: 8px; padding: 9px 16px; border: 2px solid #66b2ff; border-radius: 6px; background: white; font-size: 13px; font-family: Arial, sans-serif; color: #0055cc; cursor: pointer; font-weight: bold; }
+
+/* AGREE ROW */
+.agr-wrap { padding: 0 14px 14px; }
+.agr-row  { display: block; width: 100%; padding: 14px; background: #e0f0ff; border: 2px solid #66b2ff; border-radius: 6px; cursor: pointer; font-family: Arial, sans-serif; text-align: left; -webkit-tap-highlight-color: rgba(0,100,255,0.1); touch-action: manipulation; }
+.agr-row:active { background: #bbddff; }
+
+table.agr-tbl { width: 100%; border-collapse: collapse; }
+.agr-cb-td { width: 36px; vertical-align: top; padding-top: 2px; }
+.agr-txt-td { vertical-align: top; font-size: 13px; color: #0a1a2e; line-height: 1.5; }
+.agr-txt-td strong { display: block; font-size: 14px; margin-bottom: 4px; color: #0055cc; }
+.agrkbox { width: 26px; height: 26px; border: 3px solid #1a8cff; border-radius: 5px; background: white; display: inline-block; text-align: center; vertical-align: middle; }
+.agrkmark { display: none; color: white; font-size: 16px; font-weight: bold; line-height: 22px; width: 26px; text-align: center; }
+
+/* TOTAL BAR */
+.tot-bar { position: sticky; bottom: 0; background: #003399; padding: 12px 16px; overflow: hidden; box-shadow: 0 -3px 12px rgba(0,0,0,0.4); }
+.tot-left  { float: left; }
+.tot-right { float: right; }
+.tot-lbl   { font-size: 10px; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 1px; }
+.tot-amt   { font-size: 28px; font-weight: bold; color: #ffe082; font-family: Arial, sans-serif; line-height: 1.1; }
+.tot-note  { font-size: 10px; color: rgba(255,255,255,0.4); }
+.sub-btn   { background: #1a8cff; color: white; border: none; border-radius: 8px; padding: 16px 24px; font-size: 16px; font-weight: bold; font-family: Arial, sans-serif; cursor: pointer; margin-top: 6px; touch-action: manipulation; }
+.sub-btn:active { background: #0d6efd; }
+
+/* TOAST */
+.toast { display: none; position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: #1a7a1a; color: white; padding: 12px 24px; border-radius: 20px; font-size: 15px; font-weight: bold; z-index: 9999; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,0.3); }
+.spacer { height: 100px; }
+.clearfix:after { content: ""; display: table; clear: both; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <table class="hdr-tbl"><tbody><tr>
+    <td class="hdr-phone"><a href="tel:2629491556">☎ (262) 949-1556</a></td>
+    <td class="hdr-name">
+      <h1>Blackwell Marine Services Ltd</h1>
+      <p>1005 Balsam Ct. • Delavan, WI 53115 • <a href="mailto:info@blackwellmarine.com">info@blackwellmarine.com</a></p>
+    </td>
+    <td class="hdr-badge"><span class="bw">Spring</span><span class="by">2026</span></td>
+  </tr></tbody></table>
+  <div class="prog-wrap"><div class="prog-bar" id="progBar"></div></div>
+</div>
+
+<div class="wrap">
+
+<!-- CUSTOMER INFO -->
+<div class="sec" id="s-cust">
+  <div class="sec-hdr" onclick="toggleSec(&#39;s-cust&#39;)">
+    <table class="sec-hdr-tbl"><tbody><tr>
+      <td class="sec-hdr-ico">👤</td>
+      <td class="sec-hdr-txt">Customer Information</td>
+      <td class="sec-hdr-chev" id="chev-s-cust">▼</td>
+    </tr></tbody></table>
+  </div>
+  <div class="sec-body" id="body-s-cust">
+    <div class="fgrid">
+      <div class="frow clearfix"><div class="fcell full"><label class="flabel">Full Name</label><input class="finput" type="text" id="ci-name" placeholder="Your name" oninput="calcProgress()" autocomplete="name"></div></div>
+      <div class="frow clearfix"><div class="fcell full"><label class="flabel">Email</label><input class="finput" type="email" id="ci-email" placeholder="you@email.com" oninput="calcProgress()" autocomplete="email"></div></div>
+      <div class="frow clearfix"><div class="fcell full"><label class="flabel">Address</label><input class="finput" type="text" id="ci-addr" placeholder="Street address" autocomplete="street-address"></div></div>
+      <div class="frow clearfix">
+        <div class="fcell"><label class="flabel">Home Phone</label><input class="finput" type="tel" id="ci-home" placeholder="(262) ···-····" autocomplete="tel"></div>
+        <div class="fcell"><label class="flabel">Cell Phone</label><input class="finput" type="tel" id="ci-cell" placeholder="(262) ···-····" autocomplete="tel"></div>
+      </div>
+      <div class="frow clearfix"><div class="fcell full"><label class="flabel">Boat Make &amp; Model</label><input class="finput" type="text" id="ci-boat" placeholder="e.g. Mastercraft X22" oninput="calcProgress()"></div></div>
+      <div class="frow clearfix">
+        <div class="fcell"><label class="flabel">Boat Length (ft)</label><input class="finput" type="number" id="ci-len" placeholder="22" oninput="calcTotal()" inputmode="decimal"></div>
+        <div class="fcell"><label class="flabel">Delivery Date</label><input class="finput" type="date" id="ci-del"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ENGINE MAINTENANCE -->
+<div class="sec" id="s-eng">
+  <div class="sec-hdr" onclick="toggleSec(&#39;s-eng&#39;)">
+    <table class="sec-hdr-tbl"><tbody><tr>
+      <td class="sec-hdr-ico">🌿</td>
+      <td class="sec-hdr-txt">Engine Maintenance</td>
+      <td class="sec-hdr-chev" id="chev-s-eng">▼</td>
+    </tr></tbody></table>
+  </div>
+  <div class="sec-body" id="body-s-eng">
+    <div class="sub-hdr">Activation Services</div>
+    <a href="javascript:void(0)" class="svc-row" onclick="toggleSvc(this,245)">
+      <table class="svc-tbl"><tbody><tr>
+        <td class="svc-cb-td"><div class="chkbox"><span class="chkmark">✓</span></div></td>
+        <td class="svc-info-td"><div class="svc-name">Spring Activation</div><div class="svc-desc">De-winterization, fluid top-off, wipe down &amp; delivery</div><span class="svc-badge">★ Included in winter storage</span></td>
+        <td class="svc-price-td">$245</td>
+      </tr></tbody></table>
+    </a>
+    <a href="javascript:void(0)" class="svc-row" onclick="toggleSvc(this,125)">
+      <table class="svc-tbl"><tbody><tr>
+        <td class="svc-cb-td"><div class="chkbox"><span class="chkmark">✓</span></div></td>
+        <td class="svc-info-td"><div class="svc-name">Basic Activation</div><div class="svc-desc">Inspect &amp; run motor, inspect and charge battery</div></td>
+        <td class="svc-price-td">$125</td>
+      </tr></tbody></table>
+    </a>
+    <div class="sub-hdr">Engine Services</div>
+    <a href="javascript:void(0)" class="svc-row" onclick="toggleSvc(this,85)">
+      <table class="svc-tbl"><tbody><tr>
+        <td class="svc-cb-td"><div class="chkbox"><span class="chkmark">✓</span></div></td>
+        <td class="svc-info-td"><div class="svc-name">Engine Oil Change</div></td>
+        <td class="svc-price-td">$85 +pts</td>
+      </tr></tbody></table>
+    </a>
+    <a href="javascript:void(0)" class="svc-row" onclick="toggleSvc(this,80)">
+      <table class="svc-tbl"><tbody><tr>
+        <td class="svc-cb-td"><div class="chkbox"><span class="chkmark">✓</span></div></td>
+        <td class="svc-info-td"><div class="svc-name">Gear Oil Change</div></td>
+        <td class="svc-price-td">$80 +pts</td>
+      </tr></tbody></table>
+    </a>
+    <a href="javascript:void(0)" class="svc-row" onclick="toggleSvc(this,370)">
+      <table class="svc-tbl"><tbody><tr>
+        <td class="svc-cb-td"><div class="chkbox"><span class="chkmark">✓</span></div></td>
+        <td class="svc-info-td"><div class="svc-name">Outdrive Service</div><div class="svc-desc">Inspection, removal, gear oil flush, greasing of joints &amp; gimbal housing</div></td>
+        <td class="svc-price-td">$370 +pts</td>
+      </tr></tbody></table>
+    </a>
+    <a href="javascript:void(0)" class="svc-row" onclick="toggleSvc(this,25)">
+      <table class="svc-tbl"><tbody><tr>
+        <td class="svc-cb-td"><div class="chkbox"><span class="chkmark">✓</span></div></td>
+        <td class="svc-info-td"><div class="svc-name">Fuel Filter Change</div></td>
+        <td class="svc-price-td">$25 +pts</td>
+      </tr></tbody></table>
+    </a>
+    <a href="javascript:void(0)" class="svc-row" onclick="toggleSvc(this,240)">
+      <table class="svc-tbl"><tbody><tr>
+        <td class="svc-cb-td"><div class="chkbox"><span class="chkmark">✓</span></div></td>
+        <td class="svc-info-td"><div class="svc-name">Impeller / Water Pump Service</div></td>
+        <td class="svc-price-td">$240 +pts</td>
+      </tr></tbody></table>
+    </a>
+    <a href="javascript:void(0)" class="svc-row" onclick="toggleSvc(this,105)">
+      <table class="svc-tbl"><tbody><tr>
+        <td class="svc-cb-td"><div class="chkbox"><span class="chkmark">✓</span></div></td>
+        <td class="svc-info-td"><div class="svc-name">Spark Plug Change</div></td>
+        <td class="svc-price-td">$105 +pts</td>
+      </tr></tbody></table>
+    </a>
+    <a href="javascript:void(0)" class="svc-row" onclick="toggleSvc(this,250)">
+      <table class="svc-tbl"><tbody><tr>
+        <td class="svc-cb-td"><div class="chkbox"><span class="chkmark">✓</span></div></td>
+        <td class="svc-info-td"><div class="svc-name">Tune Up Engine</div><div class="svc-desc">Distributor cap, rotor &amp; spark plugs — recommended every 100 hours</div></td>
+        <td class="svc-price-td">$250 +pts</td>
+      </tr></tbody></table>
+    </a>
+  </div>
+</div>
+
+<!-- BOAT DETAIL -->
+<div class="sec" id="s-det">
+  <div class="sec-hdr" onclick="toggleSec(&#39;s-det&#39;)">
+    <table class="sec-hdr-tbl"><tbody><tr>
+      <td class="sec-hdr-ico">✨</td>
+      <td class="sec-hdr-txt">Boat Detail</td>
+      <td class="sec-hdr-chev" id="chev-s-det">▼</td>
+    </tr></tbody></table>
+  </div>
+  <div class="sec-body" id="body-s-det">
+    <div class="sub-hdr">Detail Packages (per foot)</div>
+    <a href="javascript:void(0)" class="svc-row" onclick="toggleSvcRate(this,18)">
+      <table class="svc-tbl"><tbody><tr>
+        <td class="svc-cb-td"><div class="chkbox"><span class="chkmark">✓</span></div></td>
+        <td class="svc-info-td"><div class="svc-name">Basic Detail</div><div class="svc-desc">Exterior wash &amp; interior touch up (surface only)</div></td>
+        <td class="svc-price-td">$18/ft</td>
+      </tr></tbody></table>
+    </a>
+    <a href="javascript:void(0)" class="svc-row" onclick="toggleSvcRate(this,25)">
+      <table class="svc-tbl"><tbody><tr>
+        <td class="svc-cb-td"><div class="chkbox"><span class="chkmark">✓</span></div></td>
+        <td class="svc-info-td"><div class="svc-name">Premium Detail</div><div class="svc-desc">Exterior wash, wax &amp; interior detail — excl. engine compartment</div></td>
+        <td class="svc-price-td">$25/ft</td>
+      </tr></tbody></table>
+    </a>
+    <a href="javascript:void(0)" class="svc-row" onclick="toggleSvcRate(this,40)">
+      <table class="svc-tbl"><tbody><tr>
+        <td class="svc-cb-td"><div class="chkbox"><span class="chkmark">✓</span></div></td>
+        <td class="svc-info-td"><div class="svc-name">Ultimate Detail</div><div class="svc-desc">Hand wax, full buff, full interior incl. compartments, stainless, carpets &amp; covers</div></td>
+        <td class="svc-price-td">$40/ft</td>
+      </tr></tbody></table>
+    </a>
+    <a href="javascript:void(0)" class="svc-row" onclick="toggleSvcRate(this,28)">
+      <table class="svc-tbl"><tbody><tr>
+        <td class="svc-cb-td"><div class="chkbox"><span class="chkmark">✓</span></div></td>
+        <td class="svc-info-td"><div class="svc-name">Just Gel — Gel Coat Restoration</div><div class="svc-desc">4-stage buff &amp; wax above waterline, removes oxidation</div></td>
+        <td class="svc-price-td">$28/ft</td>
+      </tr></tbody></table>
+    </a>
+    <a href="javascript:void(0)" class="svc-row" onclick="toggleSvcRate(this,16)">
+      <table class="svc-tbl"><tbody><tr>
+        <td class="svc-cb-td"><div class="chkbox"><span class="chkmark">✓</span></div></td>
+        <td class="svc-info-td"><div class="svc-name">Carpet Shampooing</div></td>
+        <td class="svc-price-td">$16/ft</td>
+      </tr></tbody></table>
+    </a>
+    <div class="sub-hdr">Hull Cleaning (billed on acid used)</div>
+    <a href="javascript:void(0)" class="svc-row" onclick="toggleSvcRate(this,14.5)">
+      <table class="svc-tbl"><tbody><tr>
+        <td class="svc-cb-td"><div class="chkbox"><span class="chkmark">✓</span></div></td>
+        <td class="svc-info-td"><div class="svc-name">Acid Wash — Light</div></td>
+        <td class="svc-price-td">$14.50/ft</td>
+      </tr></tbody></table>
+    </a>
+    <a href="javascript:void(0)" class="svc-row" onclick="toggleSvcRate(this,16.5)">
+      <table class="svc-tbl"><tbody><tr>
+        <td class="svc-cb-td"><div class="chkbox"><span class="chkmark">✓</span></div></td>
+        <td class="svc-info-td"><div class="svc-name">Acid Wash — Standard</div></td>
+        <td class="svc-price-td">$16.50/ft</td>
+      </tr></tbody></table>
+    </a>
+    <a href="javascript:void(0)" class="svc-row" onclick="toggleSvcRate(this,20.5)">
+      <table class="svc-tbl"><tbody><tr>
+        <td class="svc-cb-td"><div class="chkbox"><span class="chkmark">✓</span></div></td>
+        <td class="svc-info-td"><div class="svc-name">Standard Acid + Zebra Mussel Removal</div></td>
+        <td class="svc-price-td">$20.50/ft</td>
+      </tr></tbody></table>
+    </a>
+  </div>
+</div>
+
+<!-- BATTERY & PROP -->
+<div class="sec" id="s-bat">
+  <div class="sec-hdr" onclick="toggleSec(&#39;s-bat&#39;)">
+    <table class="sec-hdr-tbl"><tbody><tr>
+      <td class="sec-hdr-ico">🔋</td>
+      <td class="sec-hdr-txt">Battery &amp; Prop Service</td>
+      <td class="sec-hdr-chev" id="chev-s-bat">▼</td>
+    </tr></tbody></table>
+  </div>
+  <div class="sec-body" id="body-s-bat">
+    <div class="sub-hdr">Battery Service</div>
+    <div class="bat-wrap clearfix">
+      <button class="bat-btn" id="bat-yes" onclick="toggleBat(&#39;yes&#39;)">🔋 Replace Battery(s) — Call for quote</button>
+      <button class="bat-btn" id="bat-no" onclick="toggleBat(&#39;no&#39;)">✕ Do NOT Replace</button>
+      <div class="bat-desc">Recommended every 3 years (PWC: every 2 years). We will call with a quote before proceeding.</div>
+    </div>
+    <div class="sub-hdr">Prop Repair</div>
+    <a href="javascript:void(0)" class="svc-row" onclick="toggleSvc(this,50)">
+      <table class="svc-tbl"><tbody><tr>
+        <td class="svc-cb-td"><div class="chkbox"><span class="chkmark">✓</span></div></td>
+        <td class="svc-info-td"><div class="svc-name">Repair Prop as Necessary</div><div class="svc-desc">Remove &amp; reinstall prop</div></td>
+        <td class="svc-price-td">$50 +repair</td>
+      </tr></tbody></table>
+    </a>
+    <div class="sub-hdr">Trailer Service</div>
+    <a href="javascript:void(0)" class="svc-row" onclick="toggleSvc(this,85)">
+      <table class="svc-tbl"><tbody><tr>
+        <td class="svc-cb-td"><div class="chkbox"><span class="chkmark">✓</span></div></td>
+        <td class="svc-info-td"><div class="svc-name">Trailer Inspection &amp; Service</div><div class="svc-desc">Tire pressure, grease bearings, check lights &amp; brakes</div></td>
+        <td class="svc-price-td">$85</td>
+      </tr></tbody></table>
+    </a>
+  </div>
+</div>
+
+<!-- FUEL -->
+<div class="sec" id="s-fuel">
+  <div class="sec-hdr" onclick="toggleSec(&#39;s-fuel&#39;)">
+    <table class="sec-hdr-tbl"><tbody><tr>
+      <td class="sec-hdr-ico">⛽</td>
+      <td class="sec-hdr-txt">Fuel My Boat</td>
+      <td class="sec-hdr-chev" id="chev-s-fuel">▼</td>
+    </tr></tbody></table>
+  </div>
+  <div class="sec-body" id="body-s-fuel">
+    <div class="sub-hdr">Tank Fill-Up Service</div>
+    <a href="javascript:void(0)" class="svc-row" onclick="toggleSvc(this,50)">
+      <table class="svc-tbl"><tbody><tr>
+        <td class="svc-cb-td"><div class="chkbox"><span class="chkmark">✓</span></div></td>
+        <td class="svc-info-td"><div class="svc-name">Fill My Boat — Premium Fuel</div><div class="svc-desc">Full tank fill-up with premium fuel, completed before delivery</div><span class="svc-badge">★ Flat $50 charge</span></td>
+        <td class="svc-price-td">$50</td>
+      </tr></tbody></table>
+    </a>
+    <div class="nwrap"><div class="nlabel">Fuel Notes</div><textarea id="fuel-notes" placeholder="Any special notes about fuel fill-up..."></textarea></div>
+  </div>
+</div>
+
+<!-- ESTIMATES -->
+<div class="sec" id="s-est">
+  <div class="sec-hdr" onclick="toggleSec(&#39;s-est&#39;)">
+    <table class="sec-hdr-tbl"><tbody><tr>
+      <td class="sec-hdr-ico">📋</td>
+      <td class="sec-hdr-txt">Additional Estimate Requests</td>
+      <td class="sec-hdr-chev" id="chev-s-est">▼</td>
+    </tr></tbody></table>
+  </div>
+  <div class="sec-body" id="body-s-est">
+    <div class="sub-hdr">Check All That Apply — We Will Contact You</div>
+    <div class="est-grid clearfix">
+      <div class="est-cell"><a href="javascript:void(0)" class="est-row-item" onclick="toggleEst(this)"><table class="est-tbl"><tbody><tr><td class="est-cb-td"><div class="echkbox"><span class="echkmark">✓</span></div></td><td class="est-lbl-td">Teak Cleaning / Oil</td></tr></tbody></table></a></div>
+      <div class="est-cell"><a href="javascript:void(0)" class="est-row-item" onclick="toggleEst(this)"><table class="est-tbl"><tbody><tr><td class="est-cb-td"><div class="echkbox"><span class="echkmark">✓</span></div></td><td class="est-lbl-td">Fiberglass Repair</td></tr></tbody></table></a></div>
+      <div class="est-cell"><a href="javascript:void(0)" class="est-row-item" onclick="toggleEst(this)"><table class="est-tbl"><tbody><tr><td class="est-cb-td"><div class="echkbox"><span class="echkmark">✓</span></div></td><td class="est-lbl-td">Stereo Upgrade</td></tr></tbody></table></a></div>
+      <div class="est-cell"><a href="javascript:void(0)" class="est-row-item" onclick="toggleEst(this)"><table class="est-tbl"><tbody><tr><td class="est-cb-td"><div class="echkbox"><span class="echkmark">✓</span></div></td><td class="est-lbl-td">Upholstery Repair</td></tr></tbody></table></a></div>
+      <div class="est-cell"><a href="javascript:void(0)" class="est-row-item" onclick="toggleEst(this)"><table class="est-tbl"><tbody><tr><td class="est-cb-td"><div class="echkbox"><span class="echkmark">✓</span></div></td><td class="est-lbl-td">Registration #s / Name Paint</td></tr></tbody></table></a></div>
+      <div class="est-cell"><a href="javascript:void(0)" class="est-row-item" onclick="toggleEst(this)"><table class="est-tbl"><tbody><tr><td class="est-cb-td"><div class="echkbox"><span class="echkmark">✓</span></div></td><td class="est-lbl-td">Canvas Quote or Repair</td></tr></tbody></table></a></div>
+      <div class="est-cell"><a href="javascript:void(0)" class="est-row-item" onclick="toggleEst(this)"><table class="est-tbl"><tbody><tr><td class="est-cb-td"><div class="echkbox"><span class="echkmark">✓</span></div></td><td class="est-lbl-td">Light Repair / Install</td></tr></tbody></table></a></div>
+      <div class="est-cell"><a href="javascript:void(0)" class="est-row-item" onclick="toggleEst(this)"><table class="est-tbl"><tbody><tr><td class="est-cb-td"><div class="echkbox"><span class="echkmark">✓</span></div></td><td class="est-lbl-td">Inspect &amp; Replace Bellows</td></tr></tbody></table></a></div>
+    </div>
+    <div class="nwrap"><div class="nlabel">Other / Additional Notes</div><textarea id="extra-notes" placeholder="Describe any other services or questions..."></textarea></div>
+  </div>
+</div>
+
+<!-- AUTHORIZATION -->
+<div class="sec" id="s-auth">
+  <div class="sec-hdr" onclick="toggleSec(&#39;s-auth&#39;)">
+    <table class="sec-hdr-tbl"><tbody><tr>
+      <td class="sec-hdr-ico">✍</td>
+      <td class="sec-hdr-txt">Authorization &amp; Signature</td>
+      <td class="sec-hdr-chev" id="chev-s-auth">▼</td>
+    </tr></tbody></table>
+  </div>
+  <div class="sec-body" id="body-s-auth">
+    <div class="sub-hdr">Authorization</div>
+    <div class="fgrid">
+      <div class="frow clearfix"><div class="fcell full"><label class="flabel">Print Name</label><input class="finput" type="text" id="auth-name" placeholder="Full name" oninput="calcProgress()" autocomplete="name"></div></div>
+      <div class="frow clearfix"><div class="fcell full"><label class="flabel">Email</label><input class="finput" type="email" id="auth-email" placeholder="you@email.com" autocomplete="email"></div></div>
+      <div class="frow clearfix">
+        <div class="fcell"><label class="flabel">Date</label><input class="finput" type="date" id="auth-date" oninput="calcProgress()"></div>
+        <div class="fcell"><label class="flabel">Initials</label><input class="finput" type="text" id="auth-init" placeholder="ABC" maxlength="5" autocomplete="off"></div>
+      </div>
+    </div>
+    <div class="sig-wrap">
+      <div class="nlabel">Draw your signature below:</div>
+      <div class="sig-box">
+        <canvas id="sigCanvas" height="140" width="588"></canvas>
+        <div class="sig-ph" id="sigPh">Sign here with your finger</div>
+      </div>
+      <button class="btn-clear" onclick="clearSig()">Clear Signature</button>
+    </div>
+    <div class="agr-wrap">
+      <a href="javascript:void(0)" class="agr-row" id="agr-row" onclick="toggleAgr()">
+        <table class="agr-tbl"><tbody><tr>
+          <td class="agr-cb-td"><div class="agrkbox" id="agrkbox"><span class="agrkmark">✓</span></div></td>
+          <td class="agr-txt-td"><strong>I Agree to Terms</strong>By clicking here, I authorize Blackwell Marine Services Ltd to perform the selected services and agree to pay for all authorized work upon completion.</td>
+        </tr></tbody></table>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="spacer"></div>
+</div><!-- /wrap -->
+
+<!-- TOTAL BAR -->
+<div class="tot-bar clearfix">
+  <div class="tot-left">
+    <div class="tot-lbl">Estimated Total</div>
+    <div class="tot-amt" id="totAmt">$0</div>
+    <div class="tot-note">+ parts &amp; sales tax</div>
+  </div>
+  <div class="tot-right">
+    <button class="sub-btn" id="subBtn" onclick="doSubmit()">Submit ➡</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">✓ Request sent to Blackwell Marine!</div>
+
+<script>
+var agrChecked = false;
+
+// ── SECTION TOGGLE ────────────────────────────────────────────────────────
+function toggleSec(id) {
+  var body = document.getElementById('body-' + id);
+  var chev = document.getElementById('chev-' + id);
+  if (!body) return;
+  if (body.style.display === 'none') {
+    body.style.display = 'block';
+    if (chev) chev.innerHTML = '▼';
+  } else {
+    body.style.display = 'none';
+    if (chev) chev.innerHTML = '▶';
+  }
+}
+
+// ── HELPER: set checked style ─────────────────────────────────────────────
+function setChecked(box, mark, btn, isOn) {
+  if (isOn) {
+    box.style.background  = '#0d6efd';
+    box.style.borderColor = '#0d6efd';
+    mark.style.display    = 'block';
+    btn.style.background  = '#e0f0ff';
+  } else {
+    box.style.background  = 'white';
+    box.style.borderColor = '#1a8cff';
+    mark.style.display    = 'none';
+    btn.style.background  = 'white';
+  }
+}
+
+// ── SERVICE TOGGLE (flat price) ───────────────────────────────────────────
+function toggleSvc(btn, price) {
+  var box  = btn.querySelector('.chkbox');
+  var mark = btn.querySelector('.chkmark');
+  if (!box || !mark) return;
+  btn._checked = !btn._checked;
+  btn._price   = price;
+  setChecked(box, mark, btn, btn._checked);
+  calcTotal();
+}
+
+// ── SERVICE TOGGLE (per-foot rate) ────────────────────────────────────────
+function toggleSvcRate(btn, rate) {
+  var box  = btn.querySelector('.chkbox');
+  var mark = btn.querySelector('.chkmark');
+  if (!box || !mark) return;
+  btn._checked = !btn._checked;
+  btn._rate    = rate;
+  setChecked(box, mark, btn, btn._checked);
+  calcTotal();
+}
+
+// ── ESTIMATE TOGGLE ───────────────────────────────────────────────────────
+function toggleEst(btn) {
+  var box  = btn.querySelector('.echkbox');
+  var mark = btn.querySelector('.echkmark');
+  if (!box || !mark) return;
+  btn._checked = !btn._checked;
+  if (btn._checked) {
+    box.style.background  = '#0d6efd';
+    box.style.borderColor = '#0d6efd';
+    mark.style.display    = 'block';
+    btn.style.background  = '#cce4ff';
+    btn.style.borderColor = '#0d6efd';
+  } else {
+    box.style.background  = 'white';
+    box.style.borderColor = '#1a8cff';
+    mark.style.display    = 'none';
+    btn.style.background  = '#e0f0ff';
+    btn.style.borderColor = '#66b2ff';
+  }
+}
+
+// ── AGREE TOGGLE ──────────────────────────────────────────────────────────
+function toggleAgr() {
+  agrChecked = !agrChecked;
+  var box  = document.getElementById('agrkbox');
+  var mark = box ? box.querySelector('.agrkmark') : null;
+  var row  = document.getElementById('agr-row');
+  if (agrChecked) {
+    if (box)  { box.style.background = '#0d6efd'; box.style.borderColor = '#0d6efd'; }
+    if (mark) mark.style.display = 'block';
+    if (row)  row.style.background = '#cce4ff';
+  } else {
+    if (box)  { box.style.background = 'white'; box.style.borderColor = '#1a8cff'; }
+    if (mark) mark.style.display = 'none';
+    if (row)  row.style.background = '#e0f0ff';
+  }
+  calcProgress();
+}
+
+// ── BATTERY ───────────────────────────────────────────────────────────────
+function toggleBat(c) {
+  var y = document.getElementById('bat-yes');
+  var n = document.getElementById('bat-no');
+  y.className = 'bat-btn';
+  n.className = 'bat-btn';
+  if (c === 'yes') y.className = 'bat-btn on';
+  else             n.className = 'bat-btn no';
+}
+
+// ── TOTAL ─────────────────────────────────────────────────────────────────
+function calcTotal() {
+  var t = 0;
+  var len = parseFloat(document.getElementById('ci-len').value) || 0;
+  var flatBtns = document.querySelectorAll('a.svc-row');
+  for (var i = 0; i < flatBtns.length; i++) {
+    var b = flatBtns[i];
+    if (b._checked) {
+      if (b._price) t += b._price;
+      if (b._rate)  t += b._rate * len;
+    }
+  }
+  document.getElementById('totAmt').textContent = '$' + Math.round(t).toLocaleString('en-US');
+  calcProgress();
+}
+
+// ── PROGRESS ──────────────────────────────────────────────────────────────
+function calcProgress() {
+  var ids = ['ci-name', 'ci-email', 'ci-boat', 'auth-name', 'auth-date'];
+  var filled = 0;
+  for (var i = 0; i < ids.length; i++) {
+    var el = document.getElementById(ids[i]);
+    if (el && el.value && el.value.trim().length > 0) filled++;
+  }
+  var pct = Math.round(((filled + (agrChecked ? 1 : 0)) / (ids.length + 1)) * 100);
+  document.getElementById('progBar').style.width = pct + '%';
+}
+
+// ── SIGNATURE ─────────────────────────────────────────────────────────────
+var canvas = document.getElementById('sigCanvas');
+var ctx    = canvas.getContext('2d');
+var pen = false, lx = 0, ly = 0;
+
+function resizeCanvas() {
+  var w = canvas.parentElement.offsetWidth || 300;
+  // Save drawing, resize, restore
+  var img = canvas.toDataURL();
+  canvas.width  = w;
+  canvas.height = 140;
+  var image = new Image();
+  image.onload = function() { ctx.drawImage(image, 0, 0); };
+  image.src = img;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+function getPos(e) {
+  var r   = canvas.getBoundingClientRect();
+  var src = e.touches ? e.touches[0] : e;
+  var scaleX = canvas.width  / r.width;
+  var scaleY = canvas.height / r.height;
+  return { x: (src.clientX - r.left) * scaleX, y: (src.clientY - r.top) * scaleY };
+}
+canvas.addEventListener('mousedown',  function(e) { pen = true;  var p = getPos(e); lx = p.x; ly = p.y; });
+canvas.addEventListener('touchstart', function(e) { e.preventDefault(); pen = true; var p = getPos(e); lx = p.x; ly = p.y; }, {passive:false});
+canvas.addEventListener('mousemove',  function(e) { if (!pen) return; stroke(e); });
+canvas.addEventListener('touchmove',  function(e) { e.preventDefault(); if (!pen) return; stroke(e); }, {passive:false});
+canvas.addEventListener('mouseup',    function()  { pen = false; });
+canvas.addEventListener('touchend',   function()  { pen = false; });
+
+function stroke(e) {
+  var p = getPos(e);
+  ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(p.x, p.y);
+  ctx.strokeStyle = '#0a1a2e'; ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.stroke();
+  lx = p.x; ly = p.y;
+  document.getElementById('sigPh').style.display = 'none';
+}
+function clearSig() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  document.getElementById('sigPh').style.display = 'block';
+}
+
+// ── COLLECT & SUBMIT ──────────────────────────────────────────────────────
+function doSubmit() {
+  var aname = document.getElementById('auth-name').value.trim();
+  if (!aname)     { alert('Please enter your name in the Authorization section.'); return; }
+  if (!agrChecked){ alert('Please agree to the terms before submitting.'); return; }
+
+  var svcs = [], ests = [];
+  var flatBtns = document.querySelectorAll('a.svc-row');
+  for (var i = 0; i < flatBtns.length; i++) {
+    if (flatBtns[i]._checked) {
+      var nm = flatBtns[i].querySelector('.svc-name');
+      var pr = flatBtns[i].querySelector('.svc-price-td');
+      svcs.push((nm ? nm.textContent : '') + (pr ? ' - ' + pr.textContent : ''));
+    }
+  }
+  var estBtns = document.querySelectorAll('a.est-row-item');
+  for (var j = 0; j < estBtns.length; j++) {
+    if (estBtns[j]._checked) {
+      var lbl = estBtns[j].querySelector('.est-lbl-td');
+      if (lbl) ests.push(lbl.textContent);
+    }
+  }
+  var batYes = document.getElementById('bat-yes');
+  var batNo  = document.getElementById('bat-no');
+  var bat = 'Not selected';
+  if (batYes.className.indexOf('on') >= 0) bat = 'Replace Battery (call for quote)';
+  if (batNo.className.indexOf('no')  >= 0) bat = 'Do NOT replace battery';
+
+  var btn = document.getElementById('subBtn');
+  btn.textContent = 'Sending...'; btn.disabled = true;
+
+  var name = document.getElementById('ci-name').value.trim();
+  var payload = {
+    access_key:  '25ef26fa-09c5-467e-afbd-ef622892927f',
+    subject:     'Spring 2026 Service Request - ' + (name || 'Customer'),
+    from_name:   name || 'Blackwell Marine Form',
+    replyto:     document.getElementById('ci-email').value.trim(),
+    '01_Name':   name,
+    '02_Email':  document.getElementById('ci-email').value.trim(),
+    '03_Cell':   document.getElementById('ci-cell').value.trim(),
+    '04_Home':   document.getElementById('ci-home').value.trim(),
+    '05_Addr':   document.getElementById('ci-addr').value.trim(),
+    '06_Boat':   document.getElementById('ci-boat').value.trim(),
+    '07_Len':    document.getElementById('ci-len').value.trim() ? document.getElementById('ci-len').value.trim() + ' ft' : '',
+    '08_Del':    document.getElementById('ci-del').value,
+    '09_Svcs':   svcs.length ? svcs.join(' | ') : '(none)',
+    '10_Bat':    bat,
+    '11_Ests':   ests.length ? ests.join(', ') : '(none)',
+    '12_FNotes': document.getElementById('fuel-notes').value.trim() || '-',
+    '13_ENotes': document.getElementById('extra-notes').value.trim() || '-',
+    '14_Total':  document.getElementById('totAmt').textContent + ' (+ parts & sales tax)',
+    '15_Auth':   aname,
+    '16_Date':   document.getElementById('auth-date').value,
+    '17_Init':   document.getElementById('auth-init').value.trim()
+  };
+
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).then(function(res) {
+    return res.json().then(function(json) {
+      btn.textContent = 'Submit'; btn.disabled = false;
+      if (res.ok && json.success) {
+        var t = document.getElementById('toast');
+        t.style.display = 'block';
+        setTimeout(function() { t.style.display = 'none'; }, 4000);
+      } else {
+        alert('Submission failed. Please call (262) 949-1556.');
+      }
+    });
+  }).catch(function() {
+    btn.textContent = 'Submit'; btn.disabled = false;
+    alert('Could not connect. Please check your internet or call (262) 949-1556.');
+  });
+}
+
+// Initialize service buttons
+var allSvcBtns = document.querySelectorAll('a.svc-row');
+for (var _i = 0; _i < allSvcBtns.length; _i++) {
+  allSvcBtns[_i]._checked = false;
+}
+var allEstBtns = document.querySelectorAll('a.est-row-item');
+for (var _j = 0; _j < allEstBtns.length; _j++) {
+  allEstBtns[_j]._checked = false;
+}
+</script>
+
+
+</body></html>
